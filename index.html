@@ -241,8 +241,8 @@ $('#ideas').onclick=e=>{const x=e.target.closest('[data-i]');if(x){$('#prod').va
 $('#prod').oninput=paint;$('#who').oninput=()=>{whoEdited=true;renderPrompt();queue()};$('#slo').oninput=()=>queue();
 $('#copy').onclick=async()=>{$('#cmsg').textContent=await copyPrompt()?'已複製！可以貼到任何 AI 生圖工具':'已幫你選取，請手動按複製'};
 /* ChatGPT can take the prompt in the link; Gemini can't, so copy first */
-$('#gpt').onclick=()=>{if(needCards())return;const ok=copyPrompt();window.open('https://chatgpt.com/?q='+encodeURIComponent(plain()),'_blank','noopener');ok.then(()=>$('#cmsg').textContent='已開啟 ChatGPT，提示詞已帶入，送出就好（沒帶入的話直接貼上）')};
-$('#gem').onclick=()=>{if(needCards())return;const ok=copyPrompt();window.open('https://gemini.google.com/app','_blank','noopener');ok.then(c=>$('#cmsg').textContent=c?'已複製！在 Gemini 對話框貼上送出':'請展開提示詞手動複製，再貼到 Gemini')};
+$('#gpt').onclick=()=>{if(needCards())return;const ok=copyPrompt();window.open('https://chatgpt.com/?q='+encodeURIComponent(plain()),'_blank','noopener');ok.then(()=>$('#cmsg').textContent='已開啟 ChatGPT，提示詞已帶入，送出就好；沒帶入的話，在 ChatGPT 對話框直接 Ctrl+V 貼上就好（Mac 按 ⌘+V，手機長按貼上）')};
+$('#gem').onclick=()=>{if(needCards())return;const ok=copyPrompt();window.open('https://gemini.google.com/app','_blank','noopener');ok.then(c=>$('#cmsg').textContent=c?'已複製！在 Gemini 對話框直接 Ctrl+V 貼上就好（Mac 按 ⌘+V，手機長按貼上）':'請展開提示詞手動複製，再貼到 Gemini')};
 
 /* ===== poster: designed templates + Claude-written copy and product art ===== */
 const INK='#254135',G='#49B967',BL='#6C9BCF',Y='#F9D831',R='#F44F39',CR='#FFF7F2',BE='#F6E7DA',LF='#67954A',SO='#764F32',KR='#E9D3B5';
