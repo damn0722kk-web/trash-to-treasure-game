@@ -83,7 +83,7 @@
 ## 5. 待辦
 
 - [x] 新版 index.html 已上傳到 damn0722kk-web/trash-to-treasure-game，並開啟 GitHub Pages。
-- [ ] 建立班上的 Padlet 牆，把網址填進 `PADLET_URL`。
+- [x] Padlet 牆已建立並填進 `PADLET_URL`：https://padlet.com/damn0722kk/trash-to-treasure-posters-s026bavp7yvfcnroogn5 （欄位版型，第 1～6 組各一欄；有連結的訪客可直接張貼，不用登入）。
 - [ ] 上台前用手機（iPhone 和 Android 各一台最好）實測一輪：ChatGPT 是否有帶入提示詞、圖片能不能存下來再選進海報、下載／分享 PNG、上傳 Padlet。
 - [ ] 提醒同學：ChatGPT／Gemini 要先登入，畫圖約需 30–60 秒。
 - [ ] 製作 QR code 放進簡報。
