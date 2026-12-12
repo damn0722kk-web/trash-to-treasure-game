@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>廢物改造王盲盒挑戰</title>
+<meta name="claude:search" content="A five-minute self-serve classroom game for a high school English lesson on turning trash into treasure. Students flip two mystery cards to draw a waste item and a real-world situation, pick a product idea, ask ChatGPT or Gemini to draw it with a ready-made prompt, drop the picture into a designed poster and download it for Padlet. Cream background with dark forest green headings and recycling-bin green, blue, yellow and red accents. Also called a mystery box challenge or upcycling prompt builder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rammetto+One&family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFF7F2,#17241e);--blob:light-dark(#F6E7DA,#1f3028);--ink:light-dark(#254135,#F6EDE2);--card:light-dark(#ffffff,#22362c);--line:light-dark(rgba(37,65,53,.16),rgba(246,237,226,.18));--soft:light-dark(#FDF0C2,#3a3418);--gr:#49B967;--bl:#6C9BCF;--ye:#F9D831;--rd:#F44F39;--or:#F4821F;--leaf:#67954A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);background-image:radial-gradient(ellipse 90px 60px at 12% 18%,var(--blob) 98%,transparent),radial-gradient(ellipse 70px 90px at 78% 10%,var(--blob) 98%,transparent),radial-gradient(ellipse 110px 70px at 55% 62%,var(--blob) 98%,transparent),radial-gradient(ellipse 80px 80px at 22% 82%,var(--blob) 98%,transparent),radial-gradient(ellipse 95px 65px at 92% 78%,var(--blob) 98%,transparent);background-size:520px 520px;color:var(--ink);font:17px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 18px;font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:26px 0 8px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:center}
+.tag{display:inline-block;background:var(--card);border-radius:10px;padding:4px 12px;font-weight:900;font-size:15px;box-shadow:0 2px 0 var(--line)}
+.top h1{font-family:"Rammetto One","Noto Sans TC",serif;font-size:clamp(34px,6.4vw,64px);margin:10px 0 6px;letter-spacing:-.01em}
+.top p{margin:0;font-size:clamp(16px,1.9vw,19px);font-weight:700}
+.trail{display:flex;gap:8px;margin:18px 0 6px;flex-wrap:wrap}
+.trail span{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:6px 14px 6px 6px;font-weight:700;font-size:15px;box-shadow:0 2px 0 var(--line)}
+.trail i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 15px Fredoka}
+.trail span.done{opacity:.55}
+@media(max-width:560px){.top{grid-template-columns:1fr}}</style>
+<header class="wrap">
+ <div class="top">
+  <div>
+   <span class="tag">Grade 10 龍騰版 B1 L7</span>
+   <h1>From Trash to Triumph</h1>
+   <p>廢物改造王盲盒挑戰：抽兩張卡，做出你們的改造海報</p>
+  </div>
+ </div>
+ <div class="trail" id="trail">
+  <span id="t1"><i style="background:var(--gr)">1</i>抽盲盒</span>
+  <span id="t2"><i style="background:var(--bl)">2</i>想點子</span>
+  <span id="t3"><i style="background:var(--or)">3</i>生成海報</span>
+ </div>
+</header>
+
+<style>
+main{padding:10px 0 60px}
+.sec{margin-top:26px}
+.sec h2{font-family:Fredoka,"Noto Sans TC",sans-serif;font-size:clamp(24px,3.2vw,32px);font-weight:700;margin-bottom:4px}
+.sec .hint{margin:0 0 14px;font-size:16px}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.flip{perspective:1200px;height:320px;background:none;padding:0;border-radius:24px}
+.inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.flip.open .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center}
+.back{color:#fff;box-shadow:0 6px 0 rgba(37,65,53,.25)}
+.back svg{width:120px;height:132px}
+.back .lab{font:700 22px Fredoka}
+.back small{font-size:15px;font-weight:700;opacity:.95}
+.ba{background:var(--gr)}.bb{background:var(--bl)}
+.front{transform:rotateY(180deg);background:var(--card);border:5px solid var(--gr)}
+.front.b{border-color:var(--bl)}
+.front svg{width:78px;height:78px}
+.front .zh{font-size:clamp(26px,3vw,34px);font-weight:900}
+.front .en{font:600 21px Fredoka;color:var(--leaf)}
+.front.b .en{color:var(--bl)}
+.front .d{font-size:16px;max-width:34ch}
+.front .w{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.front .w i{font-style:normal;background:var(--soft);border-radius:999px;padding:2px 12px;font-weight:700;font-size:15px}
+.mission{margin-top:18px;background:var(--ink);color:var(--bg);border-radius:20px;padding:16px 20px;font-size:clamp(19px,2.3vw,25px);font-weight:900;text-align:center}
+.mission em{font-style:normal;color:var(--ye)}
+.again{margin-top:10px;text-align:center}
+.again button{background:transparent;border:2px solid var(--ink);font-size:15px}
+@media(max-width:640px){.boxes{grid-template-columns:1fr}.flip{height:280px}}
+</style>
+<main class="wrap">
+<section class="sec">
+ <h2>1. 抽盲盒 Draw two cards</h2>
+ <p class="hint">點綠色回收桶抽「廢棄物」，點藍色回收桶抽「情境」。</p>
+ <div class="boxes">
+  <button class="flip" id="fa" aria-label="翻開盲盒 A，廢棄物"><div class="inner">
+   <div class="face back ba"><svg viewBox="0 0 60 66"><rect x="4" y="6" width="52" height="10" rx="4" fill="#fff" opacity=".9"/><rect x="22" y="1" width="16" height="7" rx="3" fill="#fff" opacity=".9"/><path d="M8 18h44l-5 46H13z" fill="#fff" opacity=".25"/><text x="30" y="50" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="26" fill="#fff">?</text></svg><div class="lab">MYSTERY BOX A</div><small>廢棄物 Trash</small></div>
+   <div class="face front" id="fa-f"></div></div></button>
+  <button class="flip" id="fb" aria-label="翻開盲盒 B，情境"><div class="inner">
+   <div class="face back bb"><svg viewBox="0 0 60 66"><rect x="4" y="6" width="52" height="10" rx="4" fill="#fff" opacity=".9"/><rect x="22" y="1" width="16" height="7" rx="3" fill="#fff" opacity=".9"/><path d="M8 18h44l-5 46H13z" fill="#fff" opacity=".25"/><text x="30" y="50" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="26" fill="#fff">?</text></svg><div class="lab">MYSTERY BOX B</div><small>情境 Situation</small></div>
+   <div class="face front b" id="fb-f"></div></div></button>
+ </div>
+ <div class="mission" id="mission">先把兩個回收桶都點開！</div>
+ <div class="again"><button id="redo">重新抽卡</button></div>
+</section>
+
+<style>
+.idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.field{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 4px 0 var(--line)}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-weight:900;margin-bottom:6px}
+.field label small{font-weight:700;opacity:.7}
+.field input{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 12px;font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chips button{background:var(--soft);font-size:15px;padding:6px 12px;min-height:40px}
+.chips .muted{font-size:15px;opacity:.7}
+@media(max-width:700px){.idea{grid-template-columns:1fr}}
+</style>
+<section class="sec">
+ <h2>2. 想點子 Turn trash into treasure</h2>
+ <p class="hint">可以點下方的點子參考，也可以自己用英文寫。</p>
+ <div class="idea">
+  <div class="field"><label for="prod">我們要把它改造成 Product</label><input id="prod" maxlength="50" placeholder="例如 a solar bottle lantern"><div class="chips" id="ideas"><span class="muted">抽完卡就會出現點子參考</span></div></div>
+  <div class="field"><label for="who">誰會受益 Who it helps</label><input id="who" maxlength="60" placeholder="抽完情境卡會自動帶入"></div>
+  <div class="field full"><label for="slo">海報口號 Slogan <small>（可不填）</small></label><input id="slo" maxlength="40" placeholder="例如 Trash today, treasure tomorrow!"></div>
+ </div>
+</section>
+
+<style>
+pre{white-space:pre-wrap;background:#254135;color:#FFF7F2;border-radius:16px;padding:16px;font:14px/1.6 ui-monospace,Menlo,monospace;margin:10px 0 0}
+pre b{color:#F9D831;font-weight:700}
+.side{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 4px 0 var(--line)}
+.side+.side{margin-top:14px}
+.side h3{font-family:Fredoka,"Noto Sans TC",sans-serif;font-size:19px;display:flex;align-items:center;gap:8px}
+.side h3 i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 15px Fredoka}
+.side p{margin:6px 0 0;font-size:15px}
+.copy{width:100%;background:var(--or);color:#fff;font-size:19px;min-height:54px}
+.pri{background:var(--or);color:#fff}
+.msg{display:block;min-height:1.4em;margin-top:8px;font-weight:700;color:var(--leaf);font-size:15px}
+.gen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.stagebox{position:relative;background:var(--card);border-radius:20px;padding:16px;box-shadow:0 4px 0 var(--line);aspect-ratio:4/5;display:grid;place-items:center;text-align:center;overflow:hidden}
+.stagebox img{width:100%;height:100%;object-fit:contain;border-radius:12px}
+.stagebox p{margin:0;font-weight:700;max-width:26ch}
+.dots{display:inline-flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;animation:hop 1s infinite}
+.dots i:nth-child(1){background:var(--gr)}.dots i:nth-child(2){background:var(--bl);animation-delay:.15s}.dots i:nth-child(3){background:var(--ye);animation-delay:.3s}.dots i:nth-child(4){background:var(--rd);animation-delay:.45s}
+@keyframes hop{50%{transform:translateY(-8px)}}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.acts>*{flex:1 1 140px}
+.sec2{background:transparent;border:2px solid var(--ink)}
+label.sec2{display:flex;align-items:center;justify-content:center;border-radius:14px;min-height:44px;padding:10px 18px;font-weight:700;cursor:pointer;text-align:center}
+label.sec2:focus-within{outline:3px solid var(--or);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+a.sec2{display:flex;align-items:center;justify-content:center;border-radius:14px;min-height:44px;padding:10px 18px;font-weight:700;color:var(--ink);text-decoration:none}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;font-size:15px;min-height:40px;display:flex;align-items:center}
+.stagebox .busy{position:absolute;inset:auto 12px 12px 12px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;font-weight:700;display:flex;align-items:center;gap:10px;justify-content:center}
+@media(max-width:760px){.gen{grid-template-columns:1fr}}
+</style>
+<section class="sec">
+ <h2>3. 做海報 Make the poster with AI</h2>
+ <p class="hint" id="hint3">海報預覽會跟著你們的點子即時更新，每次重新抽卡都會隨機換一種風格。</p>
+ <div class="gen">
+  <div>
+   <div class="side" id="cbox" hidden>
+    <button class="copy" id="make">讓 Claude 直接生成海報</button>
+    <span class="msg" id="gmsg" role="status"></span>
+   </div>
+   <div class="side">
+    <h3><i style="background:var(--gr)">A</i>請 AI 畫出你們的作品</h3>
+    <p>按下按鈕會自動複製英文提示詞並開啟 AI，在對話框貼上送出就好。</p>
+    <div class="acts"><button class="pri" id="gpt">複製並開啟 ChatGPT</button><button class="pri" id="gem">複製並開啟 Gemini</button></div>
+    <details><summary>看提示詞 Prompt</summary><pre id="prompt"></pre><div class="acts"><button class="sec2" id="copy">只複製提示詞</button></div></details>
+    <span class="msg" id="cmsg" role="status"></span>
+   </div>
+   <div class="side">
+    <h3><i style="background:var(--bl)">B</i>把 AI 畫的圖放進海報</h3>
+    <p>先把 AI 生成的圖片存到裝置，再從這裡選它，圖會放進海報中間。</p>
+    <div class="acts"><label class="sec2">選擇圖片<input class="vh" type="file" id="pic" accept="image/*"></label><button class="sec2" id="nopic" hidden>移除圖片</button></div>
+   </div>
+   <div class="side">
+    <h3><i style="background:var(--or)">C</i>下載海報，上傳到 Padlet</h3>
+    <div class="acts"><button class="pri" id="dl">下載海報 PNG</button><a class="sec2" id="padlet" target="_blank" rel="noopener" hidden>開啟 Padlet</a></div>
+    <span class="msg" id="dmsg" role="status"></span>
+   </div>
+  </div>
+  <div class="stagebox" id="poster"><p>海報會出現在這裡</p></div>
+ </div>
+</section>
+</main>
+
+<script>
+{
+/* 把班上 Padlet 牆的連結貼在引號裡，第 3 步就會出現「開啟 Padlet」按鈕 */
+const PADLET_URL='';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={
+bottle:'<svg viewBox="0 0 60 80"><rect x="22" y="2" width="16" height="12" rx="3" fill="#49B967"/><rect x="12" y="12" width="36" height="66" rx="12" fill="#6C9BCF" stroke="#254135" stroke-width="3"/><path d="M14 40h32M14 54h32" stroke="#fff" stroke-width="4"/></svg>',
+jeans:'<svg viewBox="0 0 60 80"><path d="M10 4h40l4 74H36L30 30 24 78H6z" fill="#3a6ea5" stroke="#254135" stroke-width="3"/><path d="M10 14h40" stroke="#F9D831" stroke-width="3"/></svg>',
+umb:'<svg viewBox="0 0 60 80"><path d="M4 34a26 26 0 0 1 52 0c-4-4-9-4-13 0-4-4-9-4-13 0-4-4-9-4-13 0-4-4-9-4-13 0z" fill="#F44F39" stroke="#254135" stroke-width="3"/><path d="M30 34v34a7 7 0 0 1-14 0" fill="none" stroke="#254135" stroke-width="4" stroke-linecap="round"/><path d="M40 12l10 14" stroke="#254135" stroke-width="3"/></svg>',
+box:'<svg viewBox="0 0 60 80"><path d="M6 26l24-12 24 12v34L30 72 6 60z" fill="#c98b53" stroke="#254135" stroke-width="3"/><path d="M6 26l24 12 24-12M30 38v34" stroke="#254135" stroke-width="3" fill="none"/></svg>',
+can:'<svg viewBox="0 0 60 80"><ellipse cx="30" cy="12" rx="20" ry="7" fill="#ddd" stroke="#254135" stroke-width="3"/><path d="M10 12v54a20 7 0 0 0 40 0V12" fill="#F44F39" stroke="#254135" stroke-width="3"/><path d="M10 34h40" stroke="#fff" stroke-width="4"/></svg>',
+tire:'<svg viewBox="0 0 60 80"><circle cx="30" cy="40" r="26" fill="#333" stroke="#254135" stroke-width="3"/><circle cx="30" cy="40" r="11" fill="#F6E7DA"/><path d="M30 14v6M30 60v6M4 40h6M50 40h6" stroke="#888" stroke-width="4"/></svg>',
+school:'<svg viewBox="0 0 60 80"><path d="M6 40L30 22l24 18v32H6z" fill="#F9D831" stroke="#254135" stroke-width="3"/><rect x="24" y="52" width="12" height="20" fill="#254135"/><path d="M30 22V6l12 5-12 5" fill="#F44F39" stroke="#254135" stroke-width="2"/></svg>',
+paw:'<svg viewBox="0 0 60 80" fill="#6C9BCF"><ellipse cx="30" cy="54" rx="15" ry="13"/><circle cx="12" cy="36" r="7"/><circle cx="24" cy="26" r="7"/><circle cx="36" cy="26" r="7"/><circle cx="48" cy="36" r="7"/></svg>',
+tent:'<svg viewBox="0 0 60 80"><path d="M4 70L30 18l26 52z" fill="#49B967" stroke="#254135" stroke-width="3"/><path d="M30 18v52M22 70l8-20 8 20" fill="#F6E7DA" stroke="#254135" stroke-width="3"/><circle cx="48" cy="14" r="6" fill="#F9D831"/></svg>',
+leaf:'<svg viewBox="0 0 60 80"><path d="M10 66C8 30 30 10 54 10c0 30-14 54-44 56z" fill="#67954A" stroke="#254135" stroke-width="3"/><path d="M10 66L40 28" stroke="#254135" stroke-width="3"/></svg>'};
+const TRASH=[
+{zh:'寶特瓶',en:'plastic bottles',ic:'bottle',d:'Light, clear and easy to cut.',w:['recycle','transparent'],idea:['a solar bottle lantern','a mini garden pot','a pencil holder']},
+{zh:'舊牛仔褲',en:'old jeans',ic:'jeans',d:'Strong fabric that lasts a long time.',w:['fabric','durable'],idea:['a denim book bag','a pet bed','a tool apron']},
+{zh:'壞掉的雨傘',en:'broken umbrellas',ic:'umb',d:'Waterproof cloth and a metal frame.',w:['waterproof','frame'],idea:['a rain cover bag','a shade tent','a drying rack']},
+{zh:'紙箱',en:'cardboard boxes',ic:'box',d:'Sturdy, light and easy to fold.',w:['sturdy','fold'],idea:['a cat house','a desk organizer','a book shelf']},
+{zh:'鐵鋁罐',en:'metal cans',ic:'can',d:'The Recycled Orchestra used cans to make instruments!',w:['metal','instrument'],idea:['a can drum','a phone stand','a wind chime']},
+{zh:'廢棄輪胎',en:'used tires',ic:'tire',d:'Rubber that is round, strong and bouncy.',w:['rubber','bouncy'],idea:['a tire swing','a garden planter','a playground seat']}];
+const CTX=[
+{zh:'偏鄉兒童教育',en:'Rural Education',ic:'school',d:"Kids in rural schools don't have enough school supplies.",who:'young students in a rural school',scene:'a small rural classroom in Taiwan'},
+{zh:'流浪動物收容',en:'Stray Animal Shelter',ic:'paw',d:'Shelters need more beds and toys for stray dogs and cats.',who:'stray dogs and cats',scene:'an animal shelter'},
+{zh:'戶外露營防災',en:'Camping & Disaster Prep',ic:'tent',d:'Campers need light and supplies when the power goes out.',who:'families camping outdoors',scene:'a campsite at night'},
+{zh:'校園環保生活',en:'Green Campus',ic:'leaf',d:'Our school creates too much waste every day.',who:'high school students',scene:'a school campus'}];
+
+let a=null,b=null,whoEdited=false;
+const rnd=n=>Math.floor(Math.random()*n);
+const cardA=t=>`${IC[t.ic]}<div class="zh">${t.zh}</div><div class="en">${t.en}</div><div class="d">${t.d}</div><div class="w">${t.w.map(w=>`<i>${w}</i>`).join('')}</div>`;
+const cardB=c=>`${IC[c.ic]}<div class="zh">${c.zh}</div><div class="en">${c.en}</div><div class="d">${c.d}</div>`;
+function paint(){
+ $('#fa').classList.toggle('open',a!=null);$('#fb').classList.toggle('open',b!=null);
+ if(a!=null)$('#fa-f').innerHTML=cardA(TRASH[a]);if(b!=null)$('#fb-f').innerHTML=cardB(CTX[b]);
+ $('#mission').innerHTML=a!=null&&b!=null?`你們的任務：用 <em>${TRASH[a].zh}</em> 解決 <em>${CTX[b].zh}</em> 的問題！`:a!=null||b!=null?'很好！再點開另一個回收桶':'先把兩個回收桶都點開！';
+ $('#ideas').innerHTML=a!=null?TRASH[a].idea.map(x=>`<button data-i="${esc(x)}">${esc(x)}</button>`).join(''):'<span class="muted">抽完卡就會出現點子參考</span>';
+ if(b!=null&&!whoEdited)$('#who').value=CTX[b].who;
+ $('#t1').classList.toggle('done',a!=null&&b!=null);
+ $('#t2').classList.toggle('done',!!$('#prod').value.trim());
+ renderPrompt();if(typeof queue==='function')queue()}
+function promptText(){
+ const P=$('#prod').value.trim()||'[PRODUCT]',W=$('#who').value.trim()||'[WHO]';
+ return [`Draw a square illustration for a "Trash-to-Treasure" upcycling poster.`,
+`Show <b>${esc(P)}</b> made from recycled <b>${a!=null?TRASH[a].en:'[TRASH ITEM]'}</b>, being used in <b>${b!=null?CTX[b].scene:'[SITUATION]'}</b>.`,
+`It helps <b>${esc(W)}</b>. Keep the ${a!=null?TRASH[a].en:'recycled material'} texture visible so people can tell what it was made from.`,
+`Put the product in the centre, large and easy to recognise.`,
+`Style: friendly flat illustration, like a hand-drawn eco sticker, thick dark green (#254135) outlines.`,
+`Colours: cream background (#FFF7F2), recycling green (#49B967), blue (#6C9BCF), yellow (#F9D831), red (#F44F39).`,
+`Bright and hopeful mood. No text, no brand logos, no real people's faces.`].join('\n')}
+function renderPrompt(){$('#prompt').innerHTML=promptText()}
+const plain=()=>$('#prompt').textContent;
+async function copyPrompt(){try{await navigator.clipboard.writeText(plain());return true}catch(e){const r=document.createRange();r.selectNodeContents($('#prompt'));$('#prompt').closest('details').open=true;const g=getSelection();g.removeAllRanges();g.addRange(r);return false}}
+const needCards=()=>{if(a==null||b==null){$('#cmsg').textContent='請先在第 1 步把兩個回收桶都點開';return true}if(!$('#prod').value.trim()){$('#cmsg').textContent='請先在第 2 步寫下改造成品';$('#prod').focus();return true}return false};
+$('#fa').onclick=()=>{if(a==null){a=rnd(TRASH.length);paint()}};
+$('#fb').onclick=()=>{if(b==null){b=rnd(CTX.length);paint()}};
+$('#redo').onclick=()=>{a=b=null;whoEdited=false;$('#who').value='';$('#prod').value='';$('#slo').value='';paint()};
+$('#ideas').onclick=e=>{const x=e.target.closest('[data-i]');if(x){$('#prod').value=x.dataset.i;paint()}};
+$('#prod').oninput=paint;$('#who').oninput=()=>{whoEdited=true;renderPrompt();queue()};$('#slo').oninput=()=>queue();
+$('#copy').onclick=async()=>{$('#cmsg').textContent=await copyPrompt()?'已複製！可以貼到任何 AI 生圖工具':'已幫你選取，請手動按複製'};
+/* ChatGPT can take the prompt in the link; Gemini can't, so copy first */
+$('#gpt').onclick=()=>{if(needCards())return;const ok=copyPrompt();window.open('https://chatgpt.com/?q='+encodeURIComponent(plain()),'_blank','noopener');ok.then(()=>$('#cmsg').textContent='已開啟 ChatGPT，提示詞已帶入，送出就好（沒帶入的話直接貼上）')};
+$('#gem').onclick=()=>{if(needCards())return;const ok=copyPrompt();window.open('https://gemini.google.com/app','_blank','noopener');ok.then(c=>$('#cmsg').textContent=c?'已複製！在 Gemini 對話框貼上送出':'請展開提示詞手動複製，再貼到 Gemini')};
+
+/* ===== poster: designed templates + Claude-written copy and product art ===== */
+const INK='#254135',G='#49B967',BL='#6C9BCF',Y='#F9D831',R='#F44F39',CR='#FFF7F2',BE='#F6E7DA',LF='#67954A',SO='#764F32',KR='#E9D3B5';
+let layout=0,gen=null,sample=null,dls=null,busy=null,svgUrl=null,viewUrl=null,qt=null,pic=null,tok=0;
+const box=$('#poster'),gmsg=$('#gmsg');
+
+/* text helpers */
+function wrap(str,max){const w=String(str).split(/\s+/),L=[];let l='';for(const x of w){if((l+' '+x).trim().length>max&&l){L.push(l);l=x}else l=(l+' '+x).trim()}if(l)L.push(l);return L}
+function T(x,y,str,o={}){str=String(str);const s=o.fit?Math.max(o.min||16,Math.min(o.size,o.max/(str.length*(o.k||.56)))):(o.size||28),lh=o.lh||1.18,lines=o.max&&!o.fit?wrap(str,Math.max(4,Math.floor(o.max/(s*(o.k||.56))))):[str];const ls=o.limit&&lines.length>o.limit?lines.slice(0,o.limit):lines;if(ls!==lines)ls[ls.length-1]=ls[ls.length-1].replace(/[\s,.;:!?-]*\S*$/,'')+'…';
+ return `<text x="${x}" y="${y}" font-family="${o.f||'Arial, Helvetica, sans-serif'}" font-size="${s}" font-weight="${o.w||400}" fill="${o.c||INK}" text-anchor="${o.a||'start'}"${o.it?' font-style="italic"':''}${o.ls?` letter-spacing="${o.ls}"`:''}>${ls.map((l,i)=>`<tspan x="${x}" dy="${i?s*lh:0}">${esc(l)}</tspan>`).join('')}</text>`}
+const lines=(str,max,s,k=.56)=>wrap(str,Math.max(4,Math.floor(max/(s*k)))).length;
+const fitSz=(str,max,s,n,k=.66)=>{while(lines(str,max,s,k)>n&&s>36)s-=4;return s};
+const H='Arial Black, Arial, Helvetica, sans-serif',SER='Georgia, Times New Roman, serif';
+
+/* stickers drawn after the lesson and the report template */
+const S={
+globe:(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="62" fill="${BL}" stroke="${INK}" stroke-width="5"/><path d="M-46-26c18-14 34-2 26 14s-30 8-38 26c-8-14-4-30 12-40zM6-56c26-2 48 22 44 48-16-6-22-18-36-18s-22-20-8-30zM-6 18c22-6 42 4 48 20-20 24-52 24-62 8 6-10 4-22 14-28z" fill="${G}" stroke="${INK}" stroke-width="4"/><path d="M38 34c40-6 66 12 78 34-32 14-64 2-78-34z" fill="${LF}" stroke="${INK}" stroke-width="4"/><path d="M28 48c14 30 4 58-18 74-16-26-10-58 18-74z" fill="${G}" stroke="${INK}" stroke-width="4"/></g>`,
+bin:(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-40-36h80l-9 104h-62z" fill="${c}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><rect x="-48" y="-56" width="96" height="22" rx="7" fill="${c}" stroke="${INK}" stroke-width="5"/><path d="M-8 2l8-14 8 14M14 12l-6 12h-16M-14 24l-8-12 8-4" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+sprout:(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-46 20c6-24 86-24 92 0z" fill="${SO}" stroke="${INK}" stroke-width="4"/><path d="M0 4v-46" stroke="${LF}" stroke-width="6" stroke-linecap="round"/><path d="M0-34c-6-22-28-30-44-26 4 20 24 30 44 26z" fill="${G}" stroke="${INK}" stroke-width="4"/><path d="M0-42c8-24 30-30 46-24-6 22-26 30-46 24z" fill="${LF}" stroke="${INK}" stroke-width="4"/></g>`,
+note:(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><ellipse cx="0" cy="40" rx="14" ry="10" transform="rotate(-20 0 40)"/><rect x="10" y="-6" width="6" height="46"/><path d="M16-6c14 6 22 14 18 30-4-10-10-14-18-16z"/></g>`,
+violin:(x,y,s=1,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><rect x="-7" y="-150" width="14" height="112" rx="6" fill="${SO}" stroke="${INK}" stroke-width="4"/><path d="M0-48c-52 0-60 40-30 62-26 22-24 72 30 76 54-4 56-54 30-76C60-8 52-48 0-48z" fill="#D9DDE0" stroke="${INK}" stroke-width="5"/><path d="M-36 16h72M-34 46h68" stroke="${R}" stroke-width="7"/><path d="M0-44v130" stroke="${INK}" stroke-width="2"/><path d="M-12 60h24" stroke="${INK}" stroke-width="5"/><path d="M-86 110L80-120" stroke="${SO}" stroke-width="5" stroke-linecap="round"/></g>`,
+tape:(x,y,w,r)=>`<rect x="${x-w/2}" y="${y-16}" width="${w}" height="32" fill="${Y}" opacity=".72" transform="rotate(${r} ${x} ${y})"/>`,
+blobs:c=>[[120,330,140,90],[860,420,120,150],[200,780,160,100],[820,900,150,110],[500,1080,190,90],[480,170,130,80]].map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>`).join(''),
+spark:(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-20 5-5 20 0 5 5 0 20-5 5-20 0-5-5z" fill="${c}" stroke="${INK}" stroke-width="2"/>`};
+const icon=(key,x,y,w)=>IC[key].replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${w*80/60}" `);
+const badge=(cx,cy,r,key,label,fill)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${INK}" stroke-width="5"/>${icon(key,cx-r*.42,cy-r*.62,r*.84)}<rect x="${cx-r-6}" y="${cy+r-8}" width="${2*r+12}" height="40" rx="20" fill="${INK}"/>${T(cx,cy+r+20,label,{size:20,w:700,c:CR,a:'middle'})}`;
+
+/* product art: the group's AI picture (drawn on canvas), Claude's sticker, or the trash icon */
+function art(x,y,w){if(pic)return '';if(gen&&gen.art)return `<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="${gen.art.vb}">${gen.art.inner}</svg>`;
+ const k=a!=null?TRASH[a].ic:'bottle';return `${icon(k,x+w*.25,y+w*.08,w*.5)}${S.spark(x+w*.82,y+w*.16,1.6,Y)}${S.spark(x+w*.14,y+w*.7,1.1,G)}`}
+
+function copy(){const t=a!=null?TRASH[a]:TRASH[0],c=b!=null?CTX[b]:CTX[0],P=$('#prod').value.trim()||'a new treasure',W=$('#who').value.trim()||c.who;
+ const g=gen||{};return{t,c,P,W,title:g.title||('Trash to '+P.replace(/^(a|an|the)\s+/i,'').replace(/\b\w/g,m=>m.toUpperCase())),slogan:$('#slo').value.trim()||g.slogan||'Trash today, treasure tomorrow!',
+ headline:g.headline||`Students turn ${t.en} into ${P}`,made:g.made||`We had the ${t.en} cleaned and cut into new parts.`,helps:g.helps||`It helps ${W}.`,matters:g.matters||'It keeps trash out of landfills and gives it a new life.'}}
+
+function infoBoxes(y,h,o){const cols=[[G,'How we made it',o.made],[BL,'Who it helps',o.helps],[Y,'Why it matters',o.matters]],w=296,gap=20,x0=(1000-3*w-2*gap)/2;
+ return cols.map(([c,hd,tx],i)=>{const x=x0+i*(w+gap);return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="#fff" stroke="${INK}" stroke-width="5"/><rect x="${x}" y="${y}" width="${w}" height="58" rx="26" fill="${c}" stroke="${INK}" stroke-width="5"/><rect x="${x+3}" y="${y+34}" width="${w-6}" height="22" fill="${c}"/>${T(x+w/2,y+39,hd,{size:25,w:900,f:H,a:'middle',c:INK})}${T(x+22,y+98,tx,{size:22,max:w-40,lh:1.25,limit:5})}`}).join('')}
+
+/* layout 0: recycling-bin style (matches the report template) */
+function L0(o){const sz=fitSz(o.title,640,66,2),tl=lines(o.title,640,sz,.66);const ty=tl>1?178:215;
+ return `<rect width="1000" height="1250" fill="${CR}"/>${S.blobs(BE)}${S.globe(105,105,1.05)}${S.globe(895,105,1.05)}
+ <rect x="330" y="52" width="340" height="50" rx="14" fill="#fff" stroke="${INK}" stroke-width="3"/>${T(500,86,'Grade 10 · L7 Trash to Triumph',{size:21,w:700,a:'middle'})}
+ ${T(500,ty,o.title,{size:sz,w:900,f:H,a:'middle',max:640,k:.66,lh:1.08,limit:2})}
+ ${T(500,ty+(tl>1?sz*1.08+56:58),`From ${o.t.en} to ${o.P}`,{size:30,w:700,a:'middle',c:LF,max:820,fit:1})}
+ <circle cx="500" cy="590" r="228" fill="#fff" stroke="${INK}" stroke-width="6"/><circle cx="500" cy="590" r="206" fill="none" stroke="${G}" stroke-width="6" stroke-dasharray="18 14"/>${art(330,420,340)}
+ ${badge(140,560,80,o.t.ic,'BEFORE',BE)}${badge(860,620,80,o.c.ic,'WHERE','#E6F0FA')}
+ <path d="M215 520c40-60 70-70 95-66" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/><path d="M296 440l18 14-20 12" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+ ${S.spark(270,370,1.4,Y)}${S.spark(745,800,1.2,R)}
+ <path d="M150 846h700l-34 38 34 38H150l34-38z" fill="${Y}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${T(500,896,o.slogan,{size:34,w:900,f:H,a:'middle',max:600,k:.66,fit:1,min:18})}
+ ${infoBoxes(950,230,o)}
+ ${S.sprout(70,1222,.9)}${S.sprout(930,1222,.9)}${S.bin(380,1222,.42,G)}${S.bin(460,1222,.42,BL)}${S.bin(540,1222,.42,Y)}${S.bin(620,1222,.42,R)}`}
+
+/* layout 1: newspaper clipping (like the lesson's "The War Called Off" page) */
+function L1(o){const zig=(y,d)=>Array.from({length:41},(_,i)=>`${60+i*22},${y+d*(i%2?9:0)}`);const poly=[...zig(70,-1),...zig(1180,1).reverse()].join(' ');
+ return `<rect width="1000" height="1250" fill="${KR}"/>${Array.from({length:24},(_,i)=>`<path d="M0 ${i*55+20}h1000" stroke="#d9bf9c" stroke-width="2"/>`).join('')}
+ <g transform="rotate(-1.5 500 625)"><polygon points="${poly}" fill="#FAF3E6" stroke="#cdb08a" stroke-width="2"/>
+ ${T(500,160,'THE TRASH TIMES',{size:76,w:900,f:SER,a:'middle',ls:2})}
+ <path d="M110 186H890M110 194H890" stroke="${INK}" stroke-width="3"/>${T(500,222,'Lesson 7 Special Edition · From Trash to Triumph',{size:20,it:1,f:SER,a:'middle'})}<path d="M110 238H890" stroke="${INK}" stroke-width="2"/>
+ ${T(500,300,o.headline.toUpperCase(),{size:fitSz(o.headline,780,44,2,.64),w:900,f:SER,a:'middle',max:780,k:.64,lh:1.12,limit:2})}
+ <g transform="rotate(3 500 560)"><rect x="300" y="380" width="400" height="430" fill="#fff" stroke="${INK}" stroke-width="4"/><rect x="325" y="405" width="350" height="320" fill="${CR}"/>${art(335,410,330)}${T(500,762,o.P,{size:24,it:1,f:SER,a:'middle',max:360,lh:1.15,limit:2})}</g>
+ ${S.tape(330,390,130,-28)}${S.tape(670,390,130,24)}
+ <g transform="translate(140 470)">${icon(o.t.ic,0,0,90)}</g>${T(185,620,'Before:',{size:20,w:700,f:SER,a:'middle'})}${T(185,646,o.t.en,{size:20,f:SER,a:'middle',max:200,limit:2})}
+ <g transform="translate(770 470)">${icon(o.c.ic,0,0,90)}</g>${T(815,620,'For:',{size:20,w:700,f:SER,a:'middle'})}${T(815,646,o.c.en,{size:20,f:SER,a:'middle',max:200,limit:2})}
+ <path d="M110 850H890" stroke="${INK}" stroke-width="2"/>
+ ${T(110,898,'How we made it',{size:26,w:900,f:SER})}${T(110,928,o.made,{size:22,f:SER,max:370,lh:1.28,limit:5})}
+ <path d="M500 870V1094" stroke="${INK}" stroke-width="1.5"/>
+ ${T(530,894,'Who it helps',{size:26,w:900,f:SER})}${T(530,926,o.helps,{size:20,f:SER,max:360,lh:1.25,limit:3})}
+ ${T(530,1014,'Why it matters',{size:26,w:900,f:SER})}${T(530,1044,o.matters,{size:20,f:SER,max:360,lh:1.25,limit:3})}
+ <rect x="110" y="1104" width="780" height="64" fill="${Y}"/>${T(136,1152,'"',{size:56,w:900,f:SER})}${T(510,1146,o.slogan,{size:30,w:900,f:SER,it:1,a:'middle',max:660,k:.55,fit:1,min:17})}
+ </g>${S.violin(905,1120,.62,18)}${S.tape(500,70,160,-3)}`}
+
+/* layout 2: story mountain, before → after */
+function L2(o){const sz=fitSz(o.title,760,70,2);return `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BEE3F7"/><stop offset="1" stop-color="${CR}"/></linearGradient></defs>
+ <rect width="1000" height="1250" fill="url(#sky)"/><circle cx="880" cy="120" r="62" fill="${Y}" stroke="${INK}" stroke-width="5"/>
+ <path d="M70 120c10-30 60-30 70 0 30-6 40 30 10 34H76c-30-2-30-34-6-34z" fill="#fff"/><path d="M140 370c10-24 50-24 58 0 24-4 32 24 8 28h-56c-24-2-24-28-10-28z" fill="#fff"/>
+ ${T(500,150,o.title,{size:sz,w:900,f:H,a:'middle',max:760,k:.66,lh:1.05,limit:2})}
+ ${T(500,lines(o.title,760,sz,.66)>1?292:236,o.slogan,{size:32,w:700,a:'middle',c:LF,max:760,k:.55,fit:1,min:18})}
+ <path d="M0 880L210 690 330 760 520 470 700 700 820 640 1000 860V900H0z" fill="${G}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M0 900L250 760 520 600 760 760 1000 880V930H0z" fill="${LF}"/>
+ <path d="M180 820C300 760 360 700 430 640" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/><path d="M600 640C680 700 760 760 830 800" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/>
+ <circle cx="520" cy="470" r="150" fill="#fff" stroke="${INK}" stroke-width="6"/>${art(395,345,250)}
+ <rect x="440" y="604" width="160" height="42" rx="21" fill="${R}" stroke="${INK}" stroke-width="4"/>${T(520,634,'AFTER',{size:24,w:900,f:H,a:'middle',c:'#fff'})}
+ ${badge(160,700,72,o.t.ic,'BEFORE',BE)}${badge(860,690,72,o.c.ic,'FOR WHO','#E6F0FA')}
+ ${S.sprout(300,880,.7)}${S.sprout(720,880,.7)}
+ <rect x="0" y="925" width="1000" height="325" fill="${CR}"/>${infoBoxes(960,240,o)}`}
+
+function poster(){const o=copy();return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250">${[L0,L1,L2][layout](o)}</svg>`}
+/* where the group's AI picture goes in each layout (same transforms as the SVG) */
+const SLOT=[{c:[500,590,204]},{r:[325,405,350,320],t:[[-1.5,500,625],[3,500,560]]},{c:[520,470,146]}];
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+function drawPic(g){const sl=SLOT[layout];g.save();
+ for(const[d,x,y]of sl.t||[]){g.translate(x,y);g.rotate(d*Math.PI/180);g.translate(-x,-y)}
+ let X,Y,W,Hh;if(sl.c){const[cx,cy,r]=sl.c;g.beginPath();g.arc(cx,cy,r,0,7);X=cx-r;Y=cy-r;W=Hh=2*r}else{[X,Y,W,Hh]=sl.r;g.beginPath();g.rect(X,Y,W,Hh)}
+ g.clip();const k=Math.max(W/pic.naturalWidth,Hh/pic.naturalHeight),w=pic.naturalWidth*k,h=pic.naturalHeight*k;g.drawImage(pic,X+(W-w)/2,Y+(Hh-h)/2,w,h);g.restore()}
+async function canvasOf(px){const img=await loadImg(svgUrl),cv=document.createElement('canvas');cv.width=px;cv.height=px*1.25;
+ const g=cv.getContext('2d');g.scale(px/1000,px/1000);g.drawImage(img,0,0,1000,1250);if(pic)drawPic(g);return cv}
+const toBlob=cv=>new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('blob')),'image/png'));
+async function show(){const my=++tok;if(a==null||b==null){box.innerHTML='<p>先抽完兩張卡，這裡會出現海報預覽</p>';return}
+ if(svgUrl)URL.revokeObjectURL(svgUrl);svgUrl=URL.createObjectURL(new Blob([poster()],{type:'image/svg+xml'}));
+ let src=svgUrl;if(pic){try{const bl=await toBlob(await canvasOf(1000));if(my!==tok)return;if(viewUrl)URL.revokeObjectURL(viewUrl);src=viewUrl=URL.createObjectURL(bl)}catch(e){}}
+ if(my!==tok)return;const old=box.querySelector('.busy'),img=new Image();img.alt='改造海報預覽';img.src=src;box.innerHTML='';box.append(img);if(old)box.append(old)}
+function queue(){clearTimeout(qt);qt=setTimeout(show,250)}
+const pickLayout=()=>{let n;do n=rnd(3);while(n===layout&&Math.random()<.7);layout=n};pickLayout();
+
+/* Claude */
+/* inside a Claude artifact the page can also ask Claude directly; on GitHub Pages these are skipped */
+(async()=>{if(typeof claude==='undefined')return;try{sample=await claude.use('sample')}catch(e){}try{dls=await claude.use('downloads')}catch(e){}
+ if(sample){$('#cbox').hidden=false;$('#hint3').textContent='海報預覽會跟著你們的點子即時更新。可以讓 Claude 直接生成標語和插圖，也可以照 A、B、C 用其他 AI 畫圖。'}})();
+if(PADLET_URL){$('#padlet').href=PADLET_URL;$('#padlet').hidden=false}
+function clean(svg){try{const d=new DOMParser().parseFromString(svg,'image/svg+xml'),r=d.documentElement;if(r.nodeName!=='svg'||d.querySelector('parsererror'))return null;
+ r.querySelectorAll('script,foreignObject,image,a,style,iframe,use').forEach(n=>n.remove());
+ r.querySelectorAll('*').forEach(n=>[...n.attributes].forEach(at=>{if(/^on|href$/i.test(at.name)||/url\(\s*['"]?(?!#)/i.test(at.value))n.removeAttribute(at.name)}));
+ const ser=new XMLSerializer();return{vb:(r.getAttribute('viewBox')||'0 0 400 400').replace(/[^\d.\s-]/g,''),inner:[...r.childNodes].map(n=>ser.serializeToString(n)).join('')}}catch(e){return null}}
+function field(txt,k){const m=txt.match(new RegExp('^[\\s*#>_-]*'+k+'[\\s*_]*:[\\s*_]*(.+)$','mi'));return m?m[1].replace(/[*_]+\s*$/,'').trim().replace(/^["'“]|["'”]$/g,'').slice(0,k==='SLOGAN'?50:90):''}
+async function make(){
+ if(a==null||b==null){gmsg.textContent='請先在第 1 步把兩個回收桶都點開';return}
+ const P=$('#prod').value.trim();if(!P){gmsg.textContent='請先在第 2 步寫下改造成品';$('#prod').focus();return}
+ if(!sample||busy)return;busy=new AbortController();$('#make').disabled=true;gmsg.textContent='';pickLayout();
+ const t=TRASH[a],c=CTX[b],W=$('#who').value.trim()||c.who;
+ const bz=document.createElement('div');bz.className='busy';bz.innerHTML='<span>Claude 正在畫海報…</span><span class="dots"><i></i><i></i><i></i><i></i></span>';box.append(bz);
+ const ask=`You help Grade 10 students in Taiwan make an English upcycling poster (lesson: "From Trash to Triumph", where kids in a Paraguay landfill made violins from trash).
+Project: turn ${t.en} into ${P}, used in ${c.scene}, helping ${W}.
+Reply in EXACTLY this format, simple Grade 10 English, no extra lines:
+TITLE: catchy title, 2-4 words
+SLOGAN: short rhyming or punchy slogan, max 7 words
+HEADLINE: newspaper headline, max 9 words
+MADE: one sentence, max 12 words, using "We had the ${t.en} ___ (past participle)"
+HELPS: one sentence, max 12 words, about who it helps
+MATTERS: one sentence, max 12 words, why it matters
+Then one SVG sticker of ONLY the finished product (${P}), clearly recognizable, cute flat illustration:
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"> ... </svg>
+SVG rules: transparent background (no full-size background rect), product centred and filling about 80% of the box, thick dark outlines #254135 (stroke-width 6-8, round joins), flat fills only from #49B967 #6C9BCF #F9D831 #F44F39 #F6E7DA #ffffff #764F32, show a hint of the original ${t.en} material (texture, stripes, shape), 2-3 small sparkles around it, no text, no gradients, no filters, no images, no script, 15-45 shapes.`;
+ try{
+  const r=await sample(ask,{signal:busy.signal,modelTier:'default',cache:false,onText:({text})=>{const n=(text.match(/<(path|circle|rect|ellipse|polygon)/g)||[]).length;bz.firstChild.textContent=n?`Claude 正在畫海報… 已畫 ${n} 筆`:'Claude 正在寫標語…'}});
+  const txt=r.text||'',m=txt.match(/<svg[\s\S]*<\/svg>/i);
+  gen={title:field(txt,'TITLE'),slogan:field(txt,'SLOGAN'),headline:field(txt,'HEADLINE'),made:field(txt,'MADE'),helps:field(txt,'HELPS'),matters:field(txt,'MATTERS'),art:m?clean(m[0]):null};
+  gmsg.textContent=gen.art?'完成！想換一張可以再按一次，風格也會跟著換':'文字完成了，但這次圖沒畫成功，可以再按一次';$('#make').textContent='重新生成';$('#t3').classList.add('done');
+ }catch(e){gmsg.textContent=e&&e.code==='rate_limited'?'太多人同時在畫，等 1 分鐘再試一次':e&&e.code==='not_granted'?'需要允許 Claude 使用才能生成，海報先用預覽版':'出了點問題，再按一次試試看'}
+ finally{busy=null;bz.remove();$('#make').disabled=false;show()}}
+$('#make').onclick=make;
+/* group picture from ChatGPT / Gemini */
+$('#pic').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{pic=await loadImg(URL.createObjectURL(f));$('#nopic').hidden=false;$('#cmsg').textContent='';show()}catch(err){$('#cmsg').textContent='這張圖讀不到，換一張試試看'}};
+$('#nopic').onclick=()=>{pic=null;$('#nopic').hidden=true;show()};
+/* download works anywhere: phones get the share sheet (存到照片), computers get a file */
+$('#dl').onclick=async()=>{const m=$('#dmsg');if(a==null||b==null){m.textContent='請先在第 1 步把兩個回收桶都點開';return}
+ const name='trash-to-treasure-'+(($('#prod').value.trim()||'poster').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'poster')+'.png';
+ try{await show();const blob=await toBlob(await canvasOf(1600));
+  if(dls){await dls.save({filename:name,data:blob})}
+  else{const file=new File([blob],name,{type:'image/png'});
+   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(err){if(err.name==='AbortError')return;throw err}}
+   else{const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}}
+  m.textContent=PADLET_URL?'海報存好了！按「開啟 Padlet」上傳':'海報存好了！上傳到班上的 Padlet 吧';$('#t3').classList.add('done')}
+ catch(e){m.textContent='下載沒有完成，請直接截圖海報上傳'}};
+const resetGen=()=>{gen=null;pickLayout();$('#make').textContent='讓 Claude 直接生成海報'};
+$('#redo').addEventListener('click',()=>{pic=null;$('#nopic').hidden=true;$('#cmsg').textContent=$('#dmsg').textContent='';resetGen()});
+$('#prod').addEventListener('change',resetGen);$('#ideas').addEventListener('click',e=>{if(e.target.closest('[data-i]'))resetGen()});
+
+paint();
+}
+</script>
+</body>
+</html>
