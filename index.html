@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>廢物改造王盲盒挑戰</title>
-<meta name="claude:search" content="A five-minute self-serve classroom game for a high school English lesson on turning trash into treasure. Students flip two mystery cards to draw a waste item and a real-world situation, pick a product idea, ask ChatGPT or Gemini to draw it with a ready-made prompt, drop the picture into a designed poster and download it for Padlet. Cream background with dark forest green headings and recycling-bin green, blue, yellow and red accents. Also called a mystery box challenge or upcycling prompt builder.">
+<meta name="claude:search" content="A self-serve classroom game for a high school English lesson on turning trash into treasure. Students flip two mystery cards to draw a waste item and a real-world situation, pick a product idea, ask an AI chatbot how to make it, write their own image prompt for ChatGPT or Gemini, revise the picture with a random task card, drop it into a designed poster and post it to Padlet with their prompts. Cream background with dark forest green headings and recycling-bin green, blue, yellow and red accents. Also called a mystery box challenge or upcycling prompt builder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rammetto+One&family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -38,13 +38,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-off
   <div>
    <span class="tag">Grade 10 龍騰版 B1 L7</span>
    <h1>From Trash to Triumph</h1>
-   <p>廢物改造王盲盒挑戰：抽兩張卡，做出你們的改造海報</p>
+   <p>廢物改造王盲盒挑戰：抽兩張卡，和 AI 一起想、一起畫，做出你們的改造海報</p>
   </div>
  </div>
  <div class="trail" id="trail">
   <span id="t1"><i style="background:var(--gr)">1</i>抽盲盒</span>
   <span id="t2"><i style="background:var(--bl)">2</i>想點子</span>
-  <span id="t3"><i style="background:var(--or)">3</i>生成海報</span>
+  <span id="t3"><i style="background:var(--ye);color:var(--ink)">3</i>問 AI 怎麼做</span>
+  <span id="t4"><i style="background:var(--rd)">4</i>AI 畫圖</span>
+  <span id="t5"><i style="background:var(--or)">5</i>做海報</span>
  </div>
 </header>
 
@@ -144,10 +146,73 @@ a.sec2{display:flex;align-items:center;justify-content:center;border-radius:14px
 details{margin-top:10px}
 summary{cursor:pointer;font-weight:700;font-size:15px;min-height:40px;display:flex;align-items:center}
 .stagebox .busy{position:absolute;inset:auto 12px 12px 12px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;font-weight:700;display:flex;align-items:center;gap:10px;justify-content:center}
-@media(max-width:760px){.gen{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.qs{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.qs li{background:var(--soft);border-radius:12px;padding:10px 14px;font:600 16px/1.45 Fredoka,"Noto Sans TC",sans-serif}
+textarea{width:100%;min-height:96px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:10px 12px;font:16px/1.5 "Noto Sans TC",system-ui,sans-serif;color:inherit;resize:vertical}
+textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.lab2{display:block;font-weight:900;margin:12px 0 6px}
+.lab2 small{font-weight:700;opacity:.7}
+.warn{background:var(--soft);border:2px solid var(--ye);border-radius:16px;padding:12px 16px;font-weight:700;font-size:15px;margin:0 0 14px}
+.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.blocks div{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:8px 12px;font-size:14px}
+.blocks b{display:block;font:700 13px Fredoka,"Noto Sans TC",sans-serif;opacity:.75}
+.blocks span{font:600 16px Fredoka,"Noto Sans TC",sans-serif}
+.task{margin-top:12px;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 16px}
+.task .en{font:700 20px/1.3 Fredoka,sans-serif;color:var(--ye)}
+.task .zh{font-weight:700;margin-top:4px}
+.task p{margin:8px 0 0;font-size:14px;opacity:.9}
+@media(max-width:760px){.gen,.two{grid-template-columns:1fr}.blocks{grid-template-columns:1fr}}
 </style>
 <section class="sec">
- <h2>3. 做海報 Make the poster with AI</h2>
+ <h2>3. 問 AI 怎麼做 Plan it with AI</h2>
+ <p class="hint">這一步只用 AI 聊天，<b>不用登入</b>。把問題丟給 AI，看完回答後，用你們自己的話寫下做法。</p>
+ <div class="two">
+  <div class="side">
+   <h3><i style="background:var(--ye);color:var(--ink)">?</i>把這兩個問題問 AI</h3>
+   <ol class="qs" id="qs"><li>抽完卡、寫好點子後，問題會出現在這裡</li></ol>
+   <div class="acts"><button class="pri" id="qgpt">複製問題並開啟 ChatGPT</button><button class="pri" id="qgem">複製問題並開啟 Gemini</button></div>
+   <span class="msg" id="qmsg" role="status"></span>
+  </div>
+  <div class="side">
+   <h3><i style="background:var(--gr)">✎</i>寫下你們的做法</h3>
+   <label class="lab2" for="made">How we made it 我們怎麼做的</label>
+   <textarea id="made" maxlength="110" placeholder="可以用課文句型：We had the bottles cleaned, cut and filled with solar lights."></textarea>
+   <label class="lab2" for="mat">Why it matters 為什麼重要 <small>（可不填）</small></label>
+   <textarea id="mat" maxlength="110" style="min-height:70px" placeholder="例如 It keeps plastic out of the sea and lights up dark nights."></textarea>
+   <p>這兩句會直接印在海報上。</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <h2>4. 請 AI 畫圖 Draw it with AI</h2>
+ <p class="warn">⚠️ AI 畫圖要先登入：ChatGPT 和 Gemini 都要登入帳號才能畫圖，免費帳號一天能畫的張數有限，改圖要省著用。</p>
+ <div class="two">
+  <div class="side">
+   <h3><i style="background:var(--rd)">A</i>自己寫提示詞，叫 AI 畫</h3>
+   <p>用下面的積木組成一段英文，告訴 AI 要畫什麼。</p>
+   <div class="blocks" id="blocks"></div>
+   <label class="lab2" for="myp">我們的提示詞 Our prompt</label>
+   <textarea id="myp" maxlength="600" placeholder="Draw a ... made from ... It is used in ... for ... Style: ..."></textarea>
+   <div class="acts"><button class="pri" id="gpt">複製並開啟 ChatGPT</button><button class="pri" id="gem">複製並開啟 Gemini</button></div>
+   <span class="msg" id="cmsg" role="status"></span>
+   <details id="help"><summary>💡 求救卡：卡住了？看完整提示詞</summary><pre id="prompt"></pre><div class="acts"><button class="sec2" id="usep">用這段提示詞</button></div></details>
+  </div>
+  <div class="side">
+   <h3><i style="background:var(--bl)">B</i>抽改圖任務卡</h3>
+   <p>第一張圖出來後抽一張任務卡，用英文叫 AI 修改，改到你們滿意為止。</p>
+   <div class="acts"><button class="sec2" id="drawtask">抽改圖任務卡</button></div>
+   <div class="task" id="task" hidden></div>
+   <label class="lab2" for="finalp">最後一次對 AI 說的話 Final prompt</label>
+   <textarea id="finalp" maxlength="400" style="min-height:70px" placeholder="例如 Please make it look safe and friendly for kids."></textarea>
+   <p>上傳 Padlet 時會一起貼上，分享時可以比比看各組怎麼跟 AI 說。</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <h2>5. 做海報 Make the poster</h2>
  <p class="hint" id="hint3">海報預覽會跟著你們的點子即時更新，每次重新抽卡都會隨機換一種風格。</p>
  <div class="gen">
   <div>
@@ -156,20 +221,14 @@ summary{cursor:pointer;font-weight:700;font-size:15px;min-height:40px;display:fl
     <span class="msg" id="gmsg" role="status"></span>
    </div>
    <div class="side">
-    <h3><i style="background:var(--gr)">A</i>請 AI 畫出你們的作品</h3>
-    <p>按下按鈕會自動複製英文提示詞並開啟 AI，在對話框貼上送出就好。</p>
-    <div class="acts"><button class="pri" id="gpt">複製並開啟 ChatGPT</button><button class="pri" id="gem">複製並開啟 Gemini</button></div>
-    <details><summary>看提示詞 Prompt</summary><pre id="prompt"></pre><div class="acts"><button class="sec2" id="copy">只複製提示詞</button></div></details>
-    <span class="msg" id="cmsg" role="status"></span>
-   </div>
-   <div class="side">
-    <h3><i style="background:var(--bl)">B</i>把 AI 畫的圖放進海報</h3>
-    <p>先把 AI 生成的圖片存到裝置，再從這裡選它，圖會放進海報中間。</p>
+    <h3><i style="background:var(--bl)">C</i>把 AI 畫的圖放進海報</h3>
+    <p>先把 AI 畫好的圖存到裝置，再從這裡選它，圖會放進海報中間。</p>
     <div class="acts"><label class="sec2">選擇圖片<input class="vh" type="file" id="pic" accept="image/*"></label><button class="sec2" id="nopic" hidden>移除圖片</button></div>
    </div>
    <div class="side">
-    <h3><i style="background:var(--or)">C</i>下載海報，上傳到 Padlet</h3>
-    <div class="acts"><button class="pri" id="dl">下載海報 PNG</button><a class="sec2" id="padlet" target="_blank" rel="noopener" hidden>開啟 Padlet</a></div>
+    <h3><i style="background:var(--or)">D</i>下載海報，上傳到 Padlet</h3>
+    <p>上傳時，主旨寫海報標題，內文按「複製貼文內容」貼上。</p>
+    <div class="acts"><button class="pri" id="dl">下載海報 PNG</button><button class="sec2" id="post">複製貼文內容</button><a class="sec2" id="padlet" target="_blank" rel="noopener" hidden>開啟 Padlet</a></div>
     <span class="msg" id="dmsg" role="status"></span>
    </div>
   </div>
@@ -230,19 +289,35 @@ function promptText(){
 `Style: friendly flat illustration, like a hand-drawn eco sticker, thick dark green (#254135) outlines.`,
 `Colours: cream background (#FFF7F2), recycling green (#49B967), blue (#6C9BCF), yellow (#F9D831), red (#F44F39).`,
 `Bright and hopeful mood. No text, no brand logos, no real people's faces.`].join('\n')}
-function renderPrompt(){$('#prompt').innerHTML=promptText()}
+const questions=()=>{const P=$('#prod').value.trim(),W=$('#who').value.trim()||(b!=null?CTX[b].who:'');return a==null||b==null||!P?null:[`How can we turn ${TRASH[a].en} into ${P}? Give us 3 simple steps.`,`What problems might ${W} have when using it, and how can we fix them?`]};
+function renderPrompt(){$('#prompt').innerHTML=promptText();
+ const q=questions();$('#qs').innerHTML=q?q.map(x=>`<li>${esc(x)}</li>`).join(''):'<li>抽完卡、寫好點子後，問題會出現在這裡</li>';
+ const P=$('#prod').value.trim();$('#blocks').innerHTML=[['① 畫什麼 What',P||'（第 2 步的點子）'],['② 用什麼做的 Made from',a!=null?'recycled '+TRASH[a].en:'（盲盒 A）'],['③ 在哪裡、給誰用 Where & who',b!=null?CTX[b].scene+', for '+($('#who').value.trim()||CTX[b].who):'（盲盒 B）'],['④ 風格 Style','cartoon sticker / hand-drawn / 3D clay / watercolor']].map(([k,v])=>`<div><b>${k}</b><span>${esc(v)}</span></div>`).join('')}
 const plain=()=>$('#prompt').textContent;
-async function copyPrompt(){try{await navigator.clipboard.writeText(plain());return true}catch(e){const r=document.createRange();r.selectNodeContents($('#prompt'));$('#prompt').closest('details').open=true;const g=getSelection();g.removeAllRanges();g.addRange(r);return false}}
-const needCards=()=>{if(a==null||b==null){$('#cmsg').textContent='請先在第 1 步把兩個回收桶都點開';return true}if(!$('#prod').value.trim()){$('#cmsg').textContent='請先在第 2 步寫下改造成品';$('#prod').focus();return true}return false};
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+const needCards=m=>{if(a==null||b==null){$(m).textContent='請先在第 1 步把兩個回收桶都點開';return true}if(!$('#prod').value.trim()){$(m).textContent='請先在第 2 步寫下改造成品';$('#prod').focus();return true}return false};
+const PASTE='（Mac 按 ⌘+V，手機長按貼上）';
+/* ChatGPT can take the text in the link; Gemini can't, so copy first */
+function openAI(which,text,m){const ok=copyText(text);
+ if(which==='gpt'){window.open('https://chatgpt.com/?q='+encodeURIComponent(text),'_blank','noopener');ok.then(()=>$(m).textContent='已開啟 ChatGPT，文字已帶入，送出就好；沒帶入的話，在 ChatGPT 對話框直接 Ctrl+V 貼上就好'+PASTE)}
+ else{window.open('https://gemini.google.com/app','_blank','noopener');ok.then(c=>$(m).textContent=c?'已複製！在 Gemini 對話框直接 Ctrl+V 貼上就好'+PASTE:'複製沒有成功，請手動選取文字複製，再貼到 Gemini')}}
+const qText=()=>questions().map((x,i)=>`${i+1}. ${x}`).join('\n')+'\nPlease answer in simple English for high school students.';
+$('#qgpt').onclick=()=>{if(needCards('#qmsg'))return;openAI('gpt',qText(),'#qmsg')};
+$('#qgem').onclick=()=>{if(needCards('#qmsg'))return;openAI('gem',qText(),'#qmsg')};
+const myPrompt=()=>{const t=$('#myp').value.trim();if(!t){$('#cmsg').textContent='先用上面的積木寫你們的提示詞；真的卡住再打開下面的求救卡';$('#myp').focus();return null}return t};
+$('#gpt').onclick=()=>{if(needCards('#cmsg'))return;const t=myPrompt();if(t)openAI('gpt',t,'#cmsg')};
+$('#gem').onclick=()=>{if(needCards('#cmsg'))return;const t=myPrompt();if(t)openAI('gem',t,'#cmsg')};
+$('#usep').onclick=()=>{$('#myp').value=plain();$('#help').open=false;$('#cmsg').textContent='已放進「我們的提示詞」，可以再改成你們想要的樣子'};
+const TASKS=[['Make it look safe and friendly for kids.','讓小朋友用起來也安全、親切'],['Show someone using it on a rainy day.','畫出有人在雨天使用它'],['Make the recycled material easier to see.','讓人一眼看出是用回收材料做的'],['Change the style to a hand-drawn sketch.','改成手繪風格'],['Put it in a bright, sunny place.','把它換到陽光明亮的地方'],['Make it look bigger and stronger.','讓它看起來更大、更堅固'],['Add one more useful feature to it.','幫它多加一個實用的功能']];
+let ti=-1;
+$('#drawtask').onclick=()=>{let n;do n=rnd(TASKS.length);while(n===ti&&TASKS.length>1);ti=n;const[en,zh]=TASKS[n];
+ $('#task').innerHTML=`<div class="en">${en}</div><div class="zh">${zh}</div><p>用英文告訴 AI 怎麼改，例如：Please ${en.charAt(0).toLowerCase()+en.slice(1)}</p>`;$('#task').hidden=false;$('#drawtask').textContent='換一張任務卡'};
 $('#fa').onclick=()=>{if(a==null){a=rnd(TRASH.length);paint()}};
 $('#fb').onclick=()=>{if(b==null){b=rnd(CTX.length);paint()}};
-$('#redo').onclick=()=>{a=b=null;whoEdited=false;$('#who').value='';$('#prod').value='';$('#slo').value='';paint()};
+$('#redo').onclick=()=>{a=b=null;whoEdited=false;ti=-1;['#who','#prod','#slo','#made','#mat','#myp','#finalp'].forEach(k=>$(k).value='');$('#task').hidden=true;$('#drawtask').textContent='抽改圖任務卡';['#qmsg','#cmsg'].forEach(k=>$(k).textContent='');paint()};
 $('#ideas').onclick=e=>{const x=e.target.closest('[data-i]');if(x){$('#prod').value=x.dataset.i;paint()}};
 $('#prod').oninput=paint;$('#who').oninput=()=>{whoEdited=true;renderPrompt();queue()};$('#slo').oninput=()=>queue();
-$('#copy').onclick=async()=>{$('#cmsg').textContent=await copyPrompt()?'已複製！可以貼到任何 AI 生圖工具':'已幫你選取，請手動按複製'};
-/* ChatGPT can take the prompt in the link; Gemini can't, so copy first */
-$('#gpt').onclick=()=>{if(needCards())return;const ok=copyPrompt();window.open('https://chatgpt.com/?q='+encodeURIComponent(plain()),'_blank','noopener');ok.then(()=>$('#cmsg').textContent='已開啟 ChatGPT，提示詞已帶入，送出就好；沒帶入的話，在 ChatGPT 對話框直接 Ctrl+V 貼上就好（Mac 按 ⌘+V，手機長按貼上）')};
-$('#gem').onclick=()=>{if(needCards())return;const ok=copyPrompt();window.open('https://gemini.google.com/app','_blank','noopener');ok.then(c=>$('#cmsg').textContent=c?'已複製！在 Gemini 對話框直接 Ctrl+V 貼上就好（Mac 按 ⌘+V，手機長按貼上）':'請展開提示詞手動複製，再貼到 Gemini')};
+$('#made').oninput=()=>{$('#t3').classList.toggle('done',!!$('#made').value.trim());queue()};$('#mat').oninput=()=>queue();
 
 /* ===== poster: designed templates + Claude-written copy and product art ===== */
 const INK='#254135',G='#49B967',BL='#6C9BCF',Y='#F9D831',R='#F44F39',CR='#FFF7F2',BE='#F6E7DA',LF='#67954A',SO='#764F32',KR='#E9D3B5';
@@ -276,7 +351,7 @@ function art(x,y,w){if(pic)return '';if(gen&&gen.art)return `<svg x="${x}" y="${
 
 function copy(){const t=a!=null?TRASH[a]:TRASH[0],c=b!=null?CTX[b]:CTX[0],P=$('#prod').value.trim()||'a new treasure',W=$('#who').value.trim()||c.who;
  const g=gen||{};return{t,c,P,W,title:g.title||('Trash to '+P.replace(/^(a|an|the)\s+/i,'').replace(/\b\w/g,m=>m.toUpperCase())),slogan:$('#slo').value.trim()||g.slogan||'Trash today, treasure tomorrow!',
- headline:g.headline||`Students turn ${t.en} into ${P}`,made:g.made||`We had the ${t.en} cleaned and cut into new parts.`,helps:g.helps||`It helps ${W}.`,matters:g.matters||'It keeps trash out of landfills and gives it a new life.'}}
+ headline:g.headline||`Students turn ${t.en} into ${P}`,made:$('#made').value.trim()||g.made||`We had the ${t.en} cleaned and cut into new parts.`,helps:g.helps||`It helps ${W}.`,matters:$('#mat').value.trim()||g.matters||'It keeps trash out of landfills and gives it a new life.'}}
 
 function infoBoxes(y,h,o){const cols=[[G,'How we made it',o.made],[BL,'Who it helps',o.helps],[Y,'Why it matters',o.matters]],w=296,gap=20,x0=(1000-3*w-2*gap)/2;
  return cols.map(([c,hd,tx],i)=>{const x=x0+i*(w+gap);return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="#fff" stroke="${INK}" stroke-width="5"/><rect x="${x}" y="${y}" width="${w}" height="58" rx="26" fill="${c}" stroke="${INK}" stroke-width="5"/><rect x="${x+3}" y="${y+34}" width="${w-6}" height="22" fill="${c}"/>${T(x+w/2,y+39,hd,{size:25,w:900,f:H,a:'middle',c:INK})}${T(x+22,y+98,tx,{size:22,max:w-40,lh:1.25,limit:5})}`}).join('')}
@@ -350,7 +425,7 @@ const pickLayout=()=>{let n;do n=rnd(3);while(n===layout&&Math.random()<.7);layo
 /* Claude */
 /* inside a Claude artifact the page can also ask Claude directly; on GitHub Pages these are skipped */
 (async()=>{if(typeof claude==='undefined')return;try{sample=await claude.use('sample')}catch(e){}try{dls=await claude.use('downloads')}catch(e){}
- if(sample){$('#cbox').hidden=false;$('#hint3').textContent='海報預覽會跟著你們的點子即時更新。可以讓 Claude 直接生成標語和插圖，也可以照 A、B、C 用其他 AI 畫圖。'}})();
+ if(sample){$('#cbox').hidden=false;$('#hint3').textContent='海報預覽會跟著你們的點子即時更新。可以讓 Claude 直接生成標語和插圖，也可以放進第 4 步用其他 AI 畫的圖。'}})();
 if(PADLET_URL){$('#padlet').href=PADLET_URL;$('#padlet').hidden=false}
 function clean(svg){try{const d=new DOMParser().parseFromString(svg,'image/svg+xml'),r=d.documentElement;if(r.nodeName!=='svg'||d.querySelector('parsererror'))return null;
  r.querySelectorAll('script,foreignObject,image,a,style,iframe,use').forEach(n=>n.remove());
@@ -379,12 +454,12 @@ SVG rules: transparent background (no full-size background rect), product centre
   const r=await sample(ask,{signal:busy.signal,modelTier:'default',cache:false,onText:({text})=>{const n=(text.match(/<(path|circle|rect|ellipse|polygon)/g)||[]).length;bz.firstChild.textContent=n?`Claude 正在畫海報… 已畫 ${n} 筆`:'Claude 正在寫標語…'}});
   const txt=r.text||'',m=txt.match(/<svg[\s\S]*<\/svg>/i);
   gen={title:field(txt,'TITLE'),slogan:field(txt,'SLOGAN'),headline:field(txt,'HEADLINE'),made:field(txt,'MADE'),helps:field(txt,'HELPS'),matters:field(txt,'MATTERS'),art:m?clean(m[0]):null};
-  gmsg.textContent=gen.art?'完成！想換一張可以再按一次，風格也會跟著換':'文字完成了，但這次圖沒畫成功，可以再按一次';$('#make').textContent='重新生成';$('#t3').classList.add('done');
+  gmsg.textContent=gen.art?'完成！想換一張可以再按一次，風格也會跟著換':'文字完成了，但這次圖沒畫成功，可以再按一次';$('#make').textContent='重新生成';$('#t5').classList.add('done');
  }catch(e){gmsg.textContent=e&&e.code==='rate_limited'?'太多人同時在畫，等 1 分鐘再試一次':e&&e.code==='not_granted'?'需要允許 Claude 使用才能生成，海報先用預覽版':'出了點問題，再按一次試試看'}
  finally{busy=null;bz.remove();$('#make').disabled=false;show()}}
 $('#make').onclick=make;
 /* group picture from ChatGPT / Gemini */
-$('#pic').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{pic=await loadImg(URL.createObjectURL(f));$('#nopic').hidden=false;$('#cmsg').textContent='';show()}catch(err){$('#cmsg').textContent='這張圖讀不到，換一張試試看'}};
+$('#pic').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{pic=await loadImg(URL.createObjectURL(f));$('#nopic').hidden=false;$('#dmsg').textContent='';$('#t4').classList.add('done');show()}catch(err){$('#dmsg').textContent='這張圖讀不到，換一張試試看'}};
 $('#nopic').onclick=()=>{pic=null;$('#nopic').hidden=true;show()};
 /* download works anywhere: phones get the share sheet (存到照片), computers get a file */
 $('#dl').onclick=async()=>{const m=$('#dmsg');if(a==null||b==null){m.textContent='請先在第 1 步把兩個回收桶都點開';return}
@@ -394,10 +469,14 @@ $('#dl').onclick=async()=>{const m=$('#dmsg');if(a==null||b==null){m.textContent
   else{const file=new File([blob],name,{type:'image/png'});
    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(err){if(err.name==='AbortError')return;throw err}}
    else{const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}}
-  m.textContent=PADLET_URL?'海報存好了！按「開啟 Padlet」上傳':'海報存好了！上傳到班上的 Padlet 吧';$('#t3').classList.add('done')}
+  m.textContent=PADLET_URL?'海報存好了！按「複製貼文內容」再「開啟 Padlet」上傳':'海報存好了！上傳到班上的 Padlet 吧';$('#t5').classList.add('done')}
  catch(e){m.textContent='下載沒有完成，請直接截圖海報上傳'}};
 const resetGen=()=>{gen=null;pickLayout();$('#make').textContent='讓 Claude 直接生成海報'};
-$('#redo').addEventListener('click',()=>{pic=null;$('#nopic').hidden=true;$('#cmsg').textContent=$('#dmsg').textContent='';resetGen()});
+$('#redo').addEventListener('click',()=>{pic=null;$('#nopic').hidden=true;$('#dmsg').textContent='';['#t3','#t4','#t5'].forEach(k=>$(k).classList.remove('done'));resetGen()});
+/* text for the Padlet post: product, how it was made, and the prompts the group used */
+$('#post').onclick=async()=>{const m=$('#dmsg');if(needCards('#dmsg'))return;const o=copy(),fp=$('#finalp').value.trim(),mp=$('#myp').value.trim();
+ const t=[`${o.title}`,`From ${o.t.en} to ${o.P}, for ${o.W}.`,`How we made it: ${o.made}`,mp?`Our first prompt: ${mp}`:'',fp?`Our final prompt: ${fp}`:'Our final prompt: (寫在第 4 步 B)'].filter(Boolean).join('\n');
+ m.textContent=await copyText(t)?'已複製！在 Padlet 貼文的內文貼上就好'+PASTE:'複製沒有成功，請手動輸入'};
 $('#prod').addEventListener('change',resetGen);$('#ideas').addEventListener('click',e=>{if(e.target.closest('[data-i]'))resetGen()});
 
 paint();
